@@ -9,11 +9,11 @@
 #include <stdbool.h>
 #include <stdint.h>
 
+class Gamepad;
+
 #ifdef __cplusplus
 extern "C" {
 #endif
-
-class Gamepad;
 
 bool blehid_init(void);
 bool blehid_process(Gamepad *gamepad);
