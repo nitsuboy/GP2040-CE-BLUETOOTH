@@ -17,6 +17,7 @@
 #include <cstring>
 
 #include "gamepad/GamepadState.h"
+#include "gamepad.h"
 #include "enums.pb.h"
 
 extern "C" {
