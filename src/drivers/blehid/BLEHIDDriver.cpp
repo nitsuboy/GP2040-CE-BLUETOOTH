@@ -24,12 +24,20 @@ extern "C" {
 int blehid_get_dpad_mode(void);
 }
 
+#define hid_report_type_t btstack_hid_report_type_t
+#define HID_REPORT_TYPE_RESERVED BTSTACK_HID_REPORT_TYPE_RESERVED
+#define HID_REPORT_TYPE_INPUT BTSTACK_HID_REPORT_TYPE_INPUT
+#define HID_REPORT_TYPE_OUTPUT BTSTACK_HID_REPORT_TYPE_OUTPUT
+#define HID_REPORT_TYPE_FEATURE BTSTACK_HID_REPORT_TYPE_FEATURE
+
 extern "C" {
 #include "btstack.h"
 #include "ble/gatt-service/hids_device.h"
 #include "blehid.h"
 }
 
+#undef hid_report_type_t
+#undef HID_REPORT_TYPE_RESERVED
 #undef HID_REPORT_TYPE_INPUT
 #undef HID_REPORT_TYPE_OUTPUT
 #undef HID_REPORT_TYPE_FEATURE
