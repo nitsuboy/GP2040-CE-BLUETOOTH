@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       board_config:
-        description: "Board configuration to build (leave empty to build all)"
+        description: "Board configuration to build (leave empty to build Pico, Pico2, PicoW and Pico2W)"
         required: false
         type: choice
         options:
@@ -26,25 +26,15 @@ env:
 jobs:
   call-node-workflow:
     uses: ./.github/workflows/node.js.yml
-  build-config-list:
-    runs-on: ubuntu-latest
-    outputs:
-      matrix: ${{ steps.set-matrix.outputs.matrix }}
-    steps:
-      - uses: actions/checkout@v6.0.1
-      - id: set-matrix
-        run: |
-          CONFIG_DIRS=$(ls -d ./configs/*/ | cut -f3 -d'/' | jq -R -s -c 'split("\n")[:-1]')
-          echo "matrix=$CONFIG_DIRS" >> $GITHUB_OUTPUT
   build:
-    needs: [call-node-workflow, build-config-list]
+    needs: [call-node-workflow]
     # The CMake configure and build commands are platform agnostic and should work equally well on Windows or Mac.
     # You can convert this to a matrix build if you need cross-platform coverage.
     # See: https://docs.github.com/en/free-pro-team@latest/actions/learn-github-actions/managing-complex-workflows#using-a-build-matrix
     runs-on: ubuntu-22.04
     strategy:
       matrix:
-        GP2040_BOARDCONFIG: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.board_config != '' && fromJSON(format('["{0}"]', github.event.inputs.board_config)) || fromJSON(needs.build-config-list.outputs.matrix) }}
+        GP2040_BOARDCONFIG: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.board_config != '' && fromJSON(format('["{0}"]', github.event.inputs.board_config)) || fromJSON('["Pico","Pico2","PicoW","Pico2W"]') }}
     steps:
       - name: Setup cmake
         uses: jwlawson/actions-setup-cmake@v2
