@@ -178,6 +178,15 @@ export const INPUT_MODE_OPTIONS: InputModeOptions[] = [
 		deviceTypes: [],
 	},
 	{
+		labelKey: 'input-mode-options.ble-hid',
+		value: InputMode.INPUT_MODE_BLE_HID,
+		group: 'primary',
+		required: [],
+		optional: [],
+		authentication: [],
+		deviceTypes: [],
+	},
+	{
 		labelKey: 'input-mode-options.nintendo-switch2-pro',
 		value: InputMode.INPUT_MODE_SWITCH2_PRO,
 		group: 'nintendo',
